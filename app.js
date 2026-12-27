@@ -25,17 +25,42 @@
   S.focus.forEach(function (f) { focus.appendChild(el("li", null, f)); });
 
   var c = S.contact, links = $("links"), contact = $("contact-links");
+  function mailtoHref(email) {
+    return "mailto:" + encodeURIComponent(email) + "?subject=" + encodeURIComponent("Internship / ECE inquiry");
+  }
+  function gmailHref(email) {
+    return "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(email) + "&su=" + encodeURIComponent("Internship / ECE inquiry");
+  }
   function addLink(parent, label, href, cls) {
     var a = el("a", cls, label);
     a.href = href;
     if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
     parent.appendChild(a);
   }
+  function addCopyEmail(parent, email) {
+    var btn = el("button", "btn", "Copy email");
+    btn.type = "button";
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () { btn.textContent = "Copy email"; }, 1600);
+        });
+      }
+    });
+    parent.appendChild(btn);
+  }
+
   if (c.resume) addLink(links, "Resume", c.resume, "btn btn-primary");
-  addLink(links, "Email", "mailto:" + c.email, c.resume ? "btn" : "btn btn-primary");
+  addLink(links, "Email", mailtoHref(c.email), c.resume ? "btn" : "btn btn-primary");
+  addLink(links, "Gmail", gmailHref(c.email), "btn");
+  addCopyEmail(links, c.email);
   if (c.linkedin) addLink(links, "LinkedIn", c.linkedin, "btn");
   if (c.github) addLink(links, "GitHub", c.github, "btn");
-  addLink(contact, c.email, "mailto:" + c.email, "contact-mail");
+
+  addLink(contact, c.email, mailtoHref(c.email), "contact-mail");
+  addLink(contact, "Open in Gmail", gmailHref(c.email), "btn");
+  addCopyEmail(contact, c.email);
   if (c.linkedin) addLink(contact, "LinkedIn", c.linkedin, "btn");
   if (c.github) addLink(contact, "GitHub", c.github, "btn");
 
@@ -68,6 +93,7 @@
   }
 
   function renderProjects(items, pg) {
+    pg.innerHTML = "";
     // On-going first, otherwise keep the order written in content.js
     var sorted = items.filter(function (p) { return p.status === "ongoing"; })
       .concat(items.filter(function (p) { return p.status !== "ongoing"; }));
@@ -104,7 +130,33 @@
       pg.appendChild(card);
     });
   }
-  renderProjects(S.projects.filter(function (p) { return p.selected; }), $("projects"));
+
+  var ongoingItems = S.projects.filter(function (p) { return p.status === "ongoing"; });
+  renderProjects(ongoingItems, $("ongoing-projects"));
+
+  var selectedItems = S.projects.filter(function (p) { return p.selected; });
+  var projectsEl = $("projects");
+  function paintSelected(filter) {
+    var listToShow = selectedItems.filter(function (p) {
+      if (filter === "all") return true;
+      return p.status === filter;
+    });
+    renderProjects(listToShow, projectsEl);
+  }
+  paintSelected("all");
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var filter = tab.getAttribute("data-filter");
+      document.querySelectorAll(".tab").forEach(function (t) {
+        var active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      paintSelected(filter);
+    });
+  });
+
   renderProjects(S.projects.filter(function (p) { return !p.selected; }), $("other-projects"));
 
   var ex = $("experience");
