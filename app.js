@@ -37,30 +37,14 @@
     if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
     parent.appendChild(a);
   }
-  function addCopyEmail(parent, email) {
-    var btn = el("button", "btn", "Copy email");
-    btn.type = "button";
-    btn.addEventListener("click", function () {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(function () {
-          btn.textContent = "Copied";
-          setTimeout(function () { btn.textContent = "Copy email"; }, 1600);
-        });
-      }
-    });
-    parent.appendChild(btn);
-  }
 
   if (c.resume) addLink(links, "Resume", c.resume, "btn btn-primary");
-  addLink(links, "Email", mailtoHref(c.email), c.resume ? "btn" : "btn btn-primary");
-  addLink(links, "Gmail", gmailHref(c.email), "btn");
-  addCopyEmail(links, c.email);
+  addLink(links, "Gmail", gmailHref(c.email), c.resume ? "btn" : "btn btn-primary");
   if (c.linkedin) addLink(links, "LinkedIn", c.linkedin, "btn");
   if (c.github) addLink(links, "GitHub", c.github, "btn");
 
   addLink(contact, c.email, mailtoHref(c.email), "contact-mail");
   addLink(contact, "Open in Gmail", gmailHref(c.email), "btn");
-  addCopyEmail(contact, c.email);
   if (c.linkedin) addLink(contact, "LinkedIn", c.linkedin, "btn");
   if (c.github) addLink(contact, "GitHub", c.github, "btn");
 
