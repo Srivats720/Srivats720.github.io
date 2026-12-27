@@ -15,7 +15,6 @@
   <div class="wrap top-in">
     <a class="brand" href="#top">SS<span>/</span>ECE</a>
     <nav aria-label="Sections">
-      <a href="#ongoing-h">Ongoing</a>
       <a href="#education-h">Education</a>
       <a href="#projects-h">Projects</a>
       <a href="#experience-h">Experience</a>
@@ -33,6 +32,10 @@
         <h1 id="name"></h1>
         <p class="tagline" id="tagline"></p>
         <p class="intro" id="intro"></p>
+        <div class="now-block" id="now-block" aria-label="Currently building">
+          <p class="now-label"><span class="now-dot" aria-hidden="true"></span>Currently building</p>
+          <p class="now-text" id="now-text"></p>
+        </div>
         <ul class="focus" id="focus" aria-label="Focus areas"></ul>
         <div class="actions" id="links"></div>
       </div>
@@ -60,14 +63,6 @@
     </div>
   </section>
 
-  <section class="wrap sec" aria-labelledby="ongoing-h">
-    <div class="sec-head">
-      <h2 id="ongoing-h">Currently building</h2>
-      <p class="sec-note">Ongoing only</p>
-    </div>
-    <div class="cards" id="ongoing-projects"></div>
-  </section>
-
   <section class="wrap sec" aria-labelledby="education-h">
     <div class="sec-head"><h2 id="education-h">Education</h2></div>
     <div class="jobs" id="education"></div>
@@ -75,9 +70,9 @@
 
   <section class="wrap sec" aria-labelledby="projects-h">
     <div class="sec-head"><h2 id="projects-h">Selected projects</h2><p class="sec-note">On-going first</p></div>
-    <div class="tabs" role="tablist" aria-label="Filter selected projects">
+    <div class="tabs" role="tablist" aria-label="Filter projects">
       <button class="tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="ongoing">Ongoing only</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="ongoing">Ongoing</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-filter="completed">Completed</button>
     </div>
     <div class="cards" id="projects"></div>
