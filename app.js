@@ -21,6 +21,15 @@
   $("year").textContent = new Date().getFullYear();
   $("footname").textContent = S.name;
 
+  var ongoing = S.projects.filter(function (p) { return p.status === "ongoing"; });
+  var nowBlock = $("now-block");
+  if (ongoing.length && $("now-text")) {
+    var titles = ongoing.map(function (p) { return p.title; }).join(" & ");
+    $("now-text").textContent = S.currentlyBuilding || ("Working on " + titles + ".");
+  } else if (nowBlock) {
+    nowBlock.style.display = "none";
+  }
+
   var focus = $("focus");
   S.focus.forEach(function (f) { focus.appendChild(el("li", null, f)); });
 
@@ -130,9 +139,6 @@
       pg.appendChild(card);
     });
   }
-
-  var ongoingItems = S.projects.filter(function (p) { return p.status === "ongoing"; });
-  renderProjects(ongoingItems, $("ongoing-projects"));
 
   var selectedItems = S.projects.filter(function (p) { return p.selected; });
   var projectsEl = $("projects");
