@@ -21,7 +21,7 @@ window.SITE = {
     email: "srivatsav.sr2@gmail.com",
     linkedin: "https://linkedin.com/in/srivatsavs",
     github: "https://github.com/Srivats720",
-    resume: "" // e.g. "resume.pdf" after you drop the file next to index.html. Empty hides the button.
+    resume: "resume.pdf" // e.g. "resume.pdf" after you drop the file next to index.html. Empty hides the button.
   },
 
   education: [
