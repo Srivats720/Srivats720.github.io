@@ -13,7 +13,7 @@ window.SITE = {
   name: "Srivatsav Sundaresan",
   tagline: "Honors ECE student at Oregon State, working on chip design from transistors to RTL.",
   intro:
-    "I like the whole path a chip takes: fabricating devices in the cleanroom, drawing and verifying CMOS layout, and writing RTL. I also design PCBs and build embedded systems. I'm looking for internships in VLSI, semiconductor design and manufacturing, computer architecture, and validation.",
+    "I'm an Honors ECE student at Oregon State, and I like working on both sides of the board. On the chip side, I design CMOS circuits and layouts in Cadence, and write RTL in SystemVerilog. On the board side, I design PCBs in KiCad and write firmware for embedded systems like ESP32. I'm looking for 2027 internships in VLSI, digital design, and validation.",
   focus: ["VLSI", "Digital design", "CMOS layout", "PCB design", "Embedded systems", "Semiconductor processing", "Validation"],
   location: "Corvallis, OR",
   graduation: "Expected June 2028",
