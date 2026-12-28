@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOS Device Fabrication | Srivatsav Sundaresan</title>
+<meta name="description" content="MOS capacitors and NMOS transistors fabricated and measured in the OSU cleanroom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="index.html">SS<span>/</span>ECE</a>
+<nav><a href="index.html#projects-h">Back to projects</a></nav>
+</div></header>
+<main class="wrap detail">
+<h1>MOS capacitor and MOSFET fabrication</h1>
+<p>Two devices built on p-type silicon wafers in the OSU cleanroom and then measured. ECE 310 Semiconductor Processing, Fall 2026.</p>
+
+<h2>MOS capacitors</h2>
+<p><a class="btn btn-primary" href="moscap-report.pdf" target="_blank" rel="noopener">Read the MOS capacitor report (PDF)</a></p>
+<ul class="bullets"><li>Cleaned the wafer and grew 65 nm of SiO₂ by dry oxidation at 1100 °C (70 nm targeted), measured by ellipsometer.</li><li>Removed the backside oxide, sputtered a 150 nm aluminum back contact and evaporated front dots through a shadow mask, giving 81 capacitors.</li><li>The first set, dry etched, did not work because backside oxide remained. The capacitors were remade with a wet etch.</li></ul>
+<figure><a href="fab-ellipsometer.jpg"><img src="fab-ellipsometer.jpg" alt="Measuring film thickness on the ellipsometer"></a><figcaption>Measuring film thickness on the ellipsometer</figcaption></figure>
+<figure><a href="fab-moscap.jpg"><img src="fab-moscap.jpg" alt="Aluminum gate dots on the finished capacitor wafer"></a><figcaption>Aluminum gate dots on the finished capacitor wafer</figcaption></figure>
+<p>C-V sweeps show accumulation at about 3.5 to 4 × 10⁻¹⁰ F and depletion. In inversion the capacitance recovers at 5 kHz but stays near 1 × 10⁻¹⁰ F at 500 kHz, as expected.</p>
+<figure><a href="fab-cv.png"><img src="fab-cv.png" alt="C-V curves at 5 kHz (left) and 500 kHz (right)"></a><figcaption>C-V curves at 5 kHz (left) and 500 kHz (right)</figcaption></figure>
+
+<h2>NMOS transistors</h2>
+<p><a class="btn btn-primary" href="nmos-report.pdf" target="_blank" rel="noopener">Read the NMOS report (PDF)</a></p>
+<p>Three transistors with W/L of 200/80, 200/40 and 200/25, plus a PN diode, a snake resistor and a contact resistance structure.</p>
+<ul class="bullets"><li>Grew field oxide by wet oxidation at 1100 °C.</li><li>Used four photolithography masks with wet etching: source and drain windows, gate, contacts and metal.</li><li>Doped source and drain with phosphorus spin-on dopant at 1100 °C.</li><li>Grew the gate oxide by dry oxidation (70 nm target) and patterned aluminum contacts.</li></ul>
+<figure><a href="fab-mosfet.jpg"><img src="fab-mosfet.jpg" alt="Patterned NMOS wafer, mask 4"></a><figcaption>Patterned NMOS wafer, mask 4</figcaption></figure>
+<figure><a href="fab-probe-station.jpg"><img src="fab-probe-station.jpg" alt="Probe station used for electrical testing"></a><figcaption>Probe station used for electrical testing</figcaption></figure>
+<h2>Transistor results</h2>
+<p>All three transistors switch and saturate, and drain current rises with W/L. They turn on near −3 V, so they conduct at zero gate voltage.</p>
+<figure><a href="fab-iv.png"><img src="fab-iv.png" alt="M1 (200/80) output and transfer curves"></a><figcaption>M1 (200/80) output and transfer curves</figcaption></figure>
+<figure><a href="fab-transfer.png"><img src="fab-transfer.png" alt="Transfer curves for all three transistors at Vd = 0.5 V"></a><figcaption>Transfer curves for all three transistors at Vd = 0.5 V</figcaption></figure>
+<p>The diode rectifies but has about 3 µA of reverse leakage. The contact resistance structure read as an open circuit, and the cause was not identified.</p>
+<figure><a href="fab-diode.png"><img src="fab-diode.png" alt="Diode forward and reverse sweeps"></a><figcaption>Diode forward and reverse sweeps</figcaption></figure>
+</main>
+</body>
+</html>
