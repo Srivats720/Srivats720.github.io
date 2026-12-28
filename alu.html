@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4-Bit ALU | Srivatsav Sundaresan</title>
+<meta name="description" content="A 4-bit ALU designed at the transistor level in 0.18 µm CMOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="index.html">SS<span>/</span>ECE</a>
+<nav><a href="index.html#projects-h">Back to projects</a></nav>
+</div></header>
+<main class="wrap detail">
+<h1>4-bit ALU in 0.18 µm CMOS</h1>
+<p>A hierarchical ALU built from transistor-level cells up in Cadence Virtuoso (TSMC 0.18 µm PDK) and simulated in Spectre at 1.8 V, typical corner, 27 °C. ECE 571 partner project, Fall 2026.</p>
+<p><a class="btn btn-primary" href="alu-report.pdf" target="_blank" rel="noopener">Read the full report (PDF)</a></p>
+<p>It takes two 4-bit operands and a 3-bit opcode, and produces an 8-bit result and a signed overflow flag.</p>
+<h2>Instruction set</h2>
+<div class="scroll"><table><tr><th>Opcode</th><th>Operation</th></tr><tr><td>000</td><td>Pass A</td></tr><tr><td>001</td><td>Pass B</td></tr><tr><td>010</td><td>A AND B</td></tr><tr><td>011</td><td>A OR B</td></tr><tr><td>100</td><td>A XOR B</td></tr><tr><td>101</td><td>A + B</td></tr><tr><td>110</td><td>A − B (two’s complement)</td></tr><tr><td>111</td><td>A × B (unsigned, 8-bit)</td></tr></table></div>
+<h2>Architecture</h2>
+<p>Every function block receives A and B in parallel, and an 8:1 multiplexer picks the result using the opcode.</p>
+<ul class="bullets"><li>Static CMOS logic with a 2:1 pMOS to nMOS width ratio, including a 12-transistor XOR.</li><li>28-transistor mirror full adders in a ripple-carry chain, with XOR gates on B for subtraction.</li><li>Overflow is the XOR of the carries into and out of the sign bit, passed only for add and subtract.</li><li>Three-level transmission-gate output multiplexer with a restoring buffer.</li><li>4×4 unsigned array multiplier.</li><li>Edge-triggered D flip-flops built from NAND gates.</li></ul><figure><a href="alu-top.png"><img src="alu-top.png" alt="Top-level schematic"></a><figcaption>Top-level schematic</figcaption></figure>
+<h2>Full adder layout</h2>
+<p>The 14 pMOS and 14 nMOS devices sit in two rows so that one vertical poly line forms each gate pair. The full adder layout passes Calibre DRC and LVS.</p>
+<figure><a href="alu-adder-layout.png"><img src="alu-adder-layout.png" alt="Mirror full adder layout"></a><figcaption>Mirror full adder layout</figcaption></figure>
+<h2>Measured delays</h2>
+<div class="scroll"><table><tr><th>Path</th><th>Load</th><th>Delay</th></tr><tr><td>Full adder carry</td><td>5 fF</td><td>102 ps</td></tr><tr><td>Full adder sum</td><td>5 fF</td><td>163 ps</td></tr><tr><td>Flip-flop clock-to-Q, rise</td><td>50 fF</td><td>190 ps</td></tr><tr><td>Flip-flop clock-to-Q, fall</td><td>50 fF</td><td>206 ps</td></tr></table></div>
+<h2>Verification</h2>
+<p>Blocks were tested against expected-result tables, with vectors chosen to expose swapped or floating bits. With registers and feedback, the ALU also runs as an accumulator that steps by +2 or −2 and wraps correctly.</p>
+<figure><a href="alu-accumulator.png"><img src="alu-accumulator.png" alt="Accumulator simulation, A = A + 2"></a><figcaption>Accumulator simulation, A = A + 2</figcaption></figure>
+<h2>Debugging lessons</h2>
+<ul class="bullets"><li>Spectre X’s default preset shifted a measured delay by 27 ps, so delays were remeasured in plain Spectre.</li><li>Multiplexer inputs tied to a GND net instead of the cell’s VSS floated and drifted.</li><li>Clean DRC and LVS took fixes to n-wells, body ties, contact placement and via stacks.</li></ul>
+<h2>What we would change</h2>
+<ul class="bullets"><li>Size the full adder for the carry path to shorten the ripple-carry critical path.</li><li>Upsize the carry output inverter, which has a fanout of about 7.</li><li>Gate the upper four output bits with AND gates instead of a second multiplexer section, saving 56 transistors.</li></ul>
+</main>
+</body>
+</html>
