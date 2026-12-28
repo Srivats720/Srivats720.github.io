@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESP32-S3 Dev Board | Srivatsav Sundaresan</title>
+<meta name="description" content="An ESP32-S3 development board designed from schematic to layout in KiCad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="index.html">SS<span>/</span>ECE</a>
+<nav><a href="index.html#projects-h">Back to projects</a></nav>
+</div></header>
+<main class="wrap detail">
+<h1>Custom ESP32-S3 dev board</h1>
+<p>I learned PCB design in my Junior Design class by building a voltage regulator from step-by-step instructions. To practice my skills, I designed an ESP32-S3 dev board from scratch in KiCad, going from a blank schematic to a routed layout.</p>
+<figure><a href="board-3d.jpg"><img src="board-3d.jpg" alt="3D view of the board in KiCad"></a><figcaption>3D view of the board in KiCad</figcaption></figure>
+<h2>Schematic</h2>
+<p>USB-C power through a polyfuse into an AMS1117-3.3 regulator, native USB to the module, reset and boot buttons, and two 19-pin headers.</p>
+<figure><a href="board-schematic.jpg"><img src="board-schematic.jpg" alt="Schematic"></a><figcaption>Schematic</figcaption></figure>
+<h2>Layout</h2>
+<figure><a href="board-layout.jpg"><img src="board-layout.jpg" alt="Routed two-layer layout"></a><figcaption>Routed two-layer layout</figcaption></figure>
+<h2>Three skills this project solidified</h2>
+<ul class="bullets"><li><strong>Reading datasheets to make the right connections.</strong> I used the AMS1117-3.3 and ESP32-S3-WROOM-1 datasheets for pinouts, power requirements and strapping pin behavior.</li><li><strong>Choosing pull-up and pull-down resistors.</strong> I used 10 kΩ pull-ups on EN and IO0 with buttons to ground for reset and boot mode, and 5.1 kΩ pull-downs on the USB-C CC lines so a host supplies power. I also sized the input and output capacitors for the 3.3 V regulator.</li><li><strong>PCB routing.</strong> With 36 GPIOs, power, ground and native USB, I had to decide how to route each trace, when to hop layers with vias to avoid congestion, and how to use a ground pour.</li></ul>
+<p>I also debugged ERC errors, which taught me that a connection that looks right on screen isn’t necessarily electrically connected.</p>
+<h2>What I could have done better</h2>
+<p>Respect the keepout zone for the Wi-Fi antenna.</p>
+</main>
+</body>
+</html>
