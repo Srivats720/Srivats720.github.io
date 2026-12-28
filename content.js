@@ -30,7 +30,7 @@ window.SITE = {
       degree: "Honors B.S. in Electrical and Computer Engineering, Minor in Computer Science",
       dates: "2024 – Expected June 2028",
       highlight: "Accelerated master's program",
-      note: "Energy-Efficient VLSI · Semiconductor Processing · Digital Logic Design (FPGA) · Electronics 1 and 2 · Foundations of DSP · Computer Organization"
+      note: "Energy-Efficient VLSI · Semiconductor Processing · Digital Logic Design (FPGA) · Electronics 1 and 2 · Foundations of DSP · Computer Architecture"
     }
   ],
 
