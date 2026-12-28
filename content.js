@@ -92,6 +92,7 @@ window.SITE = {
     },
     {
       title: "Senior Capstone: GPS-Based Autonomous Guidance",
+      page: "capstone.html",
       status: "ongoing",
       dates: "2026 – 2027",
       summary:

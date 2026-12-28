@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTK Base Station | Srivatsav Sundaresan</title>
+<meta name="description" content="An RTK GNSS base station PCB for a low-speed electric vehicle senior capstone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+<a class="brand" href="index.html">SS<span>/</span>ECE</a>
+<nav><a href="index.html#projects-h">Back to projects</a></nav>
+</div></header>
+<main class="wrap detail">
+<h1>RTK base station for an autonomous vehicle</h1>
+<p>For my senior capstone, our team is tasked with automating a Low-Speed Electric Vehicle (LSEV), and I own the GPS correction side.</p>
+<p>Regular GPS is accurate to a few meters. RTK (Real-Time Kinematic) uses a fixed base station to send correction data to the vehicle, which can bring that down to a couple of centimeters. This fall term, my board is that base station.</p>
+<p><a class="btn btn-primary" href="rtk-documentation.pdf" target="_blank" rel="noopener">Read the base station documentation (PDF)</a></p>
+<figure><a href="rtk-3d.jpg"><img src="rtk-3d.jpg" alt="3D view of the 4-layer board" style="max-height:640px"></a><figcaption>3D view of the 4-layer board</figcaption></figure>
+<h2>What’s on it</h2>
+<ul class="bullets"><li>A u-blox ZED-F9P GNSS receiver, to be connected to the ANN-MB-00 antenna through SMA.</li><li>An ESP32-S3 with an external WiFi antenna that streams corrections to the vehicle.</li><li>A backup serial radio header, in case WiFi range isn’t enough.</li><li>A 50 Ω RF trace carrying the antenna signal to an edge-mount SMA connector.</li></ul>
+<p>I did the schematic, PCB layout and fabrication ordering myself in KiCad and JLCPCB.</p>
+<h2>Schematic</h2>
+<figure><a href="rtk-schematic.jpg"><img src="rtk-schematic.jpg" alt="Base station schematic"></a><figcaption>Base station schematic</figcaption></figure>
+<h2>Layout</h2>
+<figure><a href="rtk-layout.jpg"><img src="rtk-layout.jpg" alt="4-layer PCB layout" style="max-height:700px"></a><figcaption>4-layer PCB layout</figcaption></figure>
+<h2>Biggest lessons so far</h2>
+<ul class="bullets"><li>A tiny mistake in the schematic, like a capacitor wired in series instead of to ground, can leave a whole power rail dead. ERC and a second look both matter.</li><li>RF layout is its own discipline. Trace width, the stackup and the ground plane all decide whether the antenna signal arrives cleanly.</li><li>Checking part stock and footprint sizes before ordering saves a lot of pain. My BOM caught two parts with the wrong package.</li></ul>
+<h2>A step up</h2>
+<p>Compared to my earlier boards, the voltage regulator PCBs from Junior Design and my ESP32 dev board, the RTK base station was a big step up. It was my first 4-layer design, with far more components and connections than I had handled before. That meant planning a larger schematic, working out how every part connects, and reading long datasheets to choose the right supporting components. Through this project, I got much better at both reading datasheets and picking the parts around a chip so the whole design works together.</p>
+</main>
+</body>
+</html>
